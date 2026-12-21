@@ -32,3 +32,14 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build
 
+      - name: Package simulator app
+        run: |
+          cd build/Build/Products/Debug-iphonesimulator
+          zip -r UPK-Ancient-Hebrew-Simulator.zip UPKAncientHebrew.app
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: UPK-Ancient-Hebrew-Simulator
+          path: build/Build/Products/Debug-iphonesimulator/UPK-Ancient-Hebrew-Simulator.zip
+          retention-days: 7
