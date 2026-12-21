@@ -1,5 +1,5 @@
 
-name: Build U.P.K. Ancient Hebrew
+name: Build U.P.K. Ancient Hebrew IPA
 
 on:
   workflow_dispatch:
@@ -21,32 +21,44 @@ jobs:
       - name: Generate Xcode project
         run: xcodegen generate --spec project.yml
 
-      - name: Build iPhone simulator app
+      - name: Build unsigned iPhone app
         run: |
           xcodebuild \
             -project UPKAncientHebrew.xcodeproj \
             -scheme UPKAncientHebrew \
-            -sdk iphonesimulator \
-            -configuration Debug \
-            -derivedDataPath build \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$PWD/build/UPKAncientHebrew.xcarchive" \
             CODE_SIGNING_ALLOWED=NO \
-            build
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            archive
 
-      - name: Locate and package app
+      - name: Package unsigned IPA
         run: |
-          APP_PATH=$(find build -type d -name 'U.P.K. Ancient Hebrew.app' -print -quit)
+          APP_PATH="build/UPKAncientHebrew.xcarchive/Products/Applications/U.P.K. Ancient Hebrew.app"
 
-          if [ -z "$APP_PATH" ]; then
-            echo "ERROR: App was not found."
-            find build -maxdepth 6 -type d -name '*.app'
+          if [ ! -d "$APP_PATH" ]; then
+            echo "ERROR: App not found in archive."
+            find build -type d -name '*.app'
             exit 1
           fi
 
-          echo "Found app at: $APP_PATH"
-          ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" UPK-Ancient-Hebrew-Simulator.zip
+          if [ ! -d "$APP_PATH/PlugIns" ] || ! find "$APP_PATH/PlugIns" -maxdepth 1 -name '*.appex' | grep -q .; then
+            echo "ERROR: Keyboard extension is missing from the app."
+            exit 1
+          fi
 
-      - name: Upload simulator app
+          mkdir -p build/Payload
+          cp -R "$APP_PATH" build/Payload/
+          cd build
+          zip -qr UPK-Ancient-Hebrew.ipa Payload
+
+      - name: Upload iPhone IPA
         uses: actions/upload-artifact@v4
         with:
-          name: UPK-Ancient-Hebrew-Simulator
-          path: UPK-Ancient-Hebrew-Simulator.zip
+          name: UPK-Ancient-Hebrew-iPhone-IPA
+          path: build/UPK-Ancient-Hebrew.ipa
+          if-no-files-found: error
+          retention-days: 14
