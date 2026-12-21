@@ -34,9 +34,9 @@ jobs:
 
       - name: Locate and package app
         run: |
-          APP_PATH=$(find build -type d -name "UPKAncientHebrew.app" -print -quit)
+          APP_PATH=$(find build -type d -name "U.P.K. Ancient Hebrew.app" -print -quit)
           if [ -z "$APP_PATH" ]; then
-            echo "ERROR: UPKAncientHebrew.app was not found."
+            echo "ERROR: echo "ERROR: U.P.K. Ancient Hebrew.app was not found."
             find build -maxdepth 6 -type d -name "*.app"
             exit 1
           fi
