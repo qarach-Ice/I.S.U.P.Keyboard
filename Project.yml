@@ -1,0 +1,73 @@
+
+
+name: UPKAncientHebrew
+
+options:
+
+  bundleIdPrefix: org.upk
+
+  deploymentTarget:
+
+    iOS: "16.0"
+
+targets:
+
+  UPKAncientHebrew:
+
+    type: application
+
+    platform: iOS
+
+    sources:
+
+      - path: Sources/App
+
+    settings:
+
+      base:
+
+        PRODUCT_BUNDLE_IDENTIFIER: org.upk.ancienthebrew
+
+        PRODUCT_NAME: "U.P.K. Ancient Hebrew"
+
+        GENERATE_INFOPLIST_FILE: YES
+
+        SWIFT_VERSION: "5.0"
+
+        TARGETED_DEVICE_FAMILY: "1,2"
+
+    dependencies:
+
+      - target: UPKKeyboardExtension
+
+        embed: true
+
+  UPKKeyboardExtension:
+
+    type: app-extension
+
+    platform: iOS
+
+    sources:
+
+      - path: Sources/Keyboard
+
+    settings:
+
+      base:
+
+        PRODUCT_BUNDLE_IDENTIFIER: org.upk.ancienthebrew.keyboard
+
+        PRODUCT_NAME: "U.P.K. Ancient Hebrew Keyboard"
+
+        GENERATE_INFOPLIST_FILE: YES
+
+        INFOPLIST_KEY_NSExtension_NSExtensionPointIdentifier: com.apple.keyboard-service
+
+        INFOPLIST_KEY_NSExtension_NSExtensionPrincipalClass: "$(PRODUCT_MODULE_NAME).KeyboardViewController"
+
+        INFOPLIST_KEY_UIInputViewControllerRequiresFullAccess: NO
+
+        SWIFT_VERSION: "5.0"
+
+        TARGETED_DEVICE_FAMILY: "1,2"
