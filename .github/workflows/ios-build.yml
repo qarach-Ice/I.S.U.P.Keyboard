@@ -34,12 +34,14 @@ jobs:
 
       - name: Locate and package app
         run: |
-          APP_PATH=$(find build -type d -name "U.P.K. Ancient Hebrew.app" -print -quit)
+          APP_PATH=$(find build -type d -name 'U.P.K. Ancient Hebrew.app' -print -quit)
+
           if [ -z "$APP_PATH" ]; then
-            echo "ERROR: echo "ERROR: U.P.K. Ancient Hebrew.app was not found."
-            find build -maxdepth 6 -type d -name "*.app"
+            echo "ERROR: App was not found."
+            find build -maxdepth 6 -type d -name '*.app'
             exit 1
           fi
+
           echo "Found app at: $APP_PATH"
           ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" UPK-Ancient-Hebrew-Simulator.zip
 
